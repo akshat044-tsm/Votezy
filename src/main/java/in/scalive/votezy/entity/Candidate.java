@@ -2,6 +2,8 @@ package in.scalive.votezy.entity;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,6 +29,7 @@ public class Candidate {
 	
 	private int voteCount=0;
 	
+	@JsonIgnore
 	@OneToMany(mappedBy="candidate",cascade=CascadeType.ALL)
 	private List<Vote> vote;
 
