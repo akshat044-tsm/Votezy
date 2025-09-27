@@ -24,6 +24,15 @@ public class CandidateService {
 		return candidateRepository.save(candidate);
 	}
 	
+	public List<Candidate> getAllCandidates() {
+		List<Candidate> candidates = candidateRepository.findAll();
+		
+		if(candidates == null) {
+			throw new ResourceNotFoundException("No Candidate Data is Available");
+		}
+		
+		return candidates;
+	}
 	public Candidate getCandidateById(Long id) {
 		Candidate candidate = candidateRepository.findById(id).orElse(null);
 		
@@ -49,14 +58,14 @@ public class CandidateService {
 		return candidateRepository.save(candidate);
 	}
 	
-	public void deleteCandidate(Long id) {
+	public void deleteCandidate(Long id) { // note if we use orphan removal then vote and delted, along with candidate, but not voter
 		Candidate candidate = getCandidateById(id);
 		
-		List<Vote> votes = candidate.getVote();
+		List<Vote> votes = candidate.getVote(); // but in this code only candidate will be delted and vote has null on it's refrence 
 		for(Vote v : votes) {
 			v.setCandidate(null);
 		}
-		candidate.getVote().clear(); // what if we remove this 
+		candidate.getVote().clear();  
 		candidateRepository.delete(candidate);
-	}
+	}																																															
 }
