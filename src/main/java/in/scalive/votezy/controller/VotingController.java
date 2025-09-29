@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,7 +37,10 @@ public class VotingController {
 		VoteResponseDTO voteResponse = new VoteResponseDTO("Vote Casted Successfully",true,v.getVoterId(),v.getCandidateId());
 		return new ResponseEntity<>(voteResponse,HttpStatus.CREATED);
 	}
-	public List<Vote> getAllVote(){
-		return votingService.getAllVotes();
+	
+	@GetMapping
+	public ResponseEntity<List<Vote>> getAllVotes(){
+		return new ResponseEntity<>(votingService.getAllVote(),HttpStatus.OK);
 	}
+	
 }
