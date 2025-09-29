@@ -2,7 +2,10 @@ package in.scalive.votezy.serivce;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import in.scalive.votezy.entity.Candidate;
 import in.scalive.votezy.entity.Vote;
@@ -61,7 +64,7 @@ public class VotingService {
 		 
 		 return vote;
 	}
-	public List<Vote> getAllVotes(){
+	public List<Vote> getAllVote(){
 		return voteRepository.findAll();
 	}
 }
